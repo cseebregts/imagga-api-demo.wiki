@@ -117,8 +117,10 @@ OkHttpClient okHttpClient = new OkHttpClient.Builder()
                                  public Request authenticate(Route route, 
                                                              Response response) 
                                                              throws IOException {
-                                    String credential = Credentials.basic("<your-api-key>", 
-                                                                          "<your-api-secret>");
+                                    String credential = 
+                                      Credentials.basic("<your-api-key>", 
+                                                        "<your-api-secret>");
+                                    
                                     return response.request()
                                                    .newBuilder()
                                                    .header("Authorization", credential)
