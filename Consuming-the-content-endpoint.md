@@ -146,23 +146,69 @@ public class ContentResponse {
 
 ## Creating a Retrofit instance
 
-### Handling Basic Authentication
-```create-and-configure-okhttp
-OkHttpClient client = new OkHttpClient.Builder()
-                .addInterceptor(interceptor)
-                .authenticator(new Authenticator() {
-                    @Override
-                    public Request authenticate(Route route, Response response) throws IOException {
-                        String credential = Credentials.basic("<your-api-key>", "<your-api-secret>");
-                        return response.request().newBuilder()
-                                .header("Authorization", credential)
-                                .build();
-                    }
-                })
-                .build();
+Before creating a retrofit instance we need to configure the `OkHttpClient` with Basic Authentication.
 
-        mRetrofit = new Retrofit.Builder()
-                .baseUrl(getString(R.string.him_url))
-                .addConverterFactory(GsonConverterFactory.create())
-                .client(client)
-                .build();
+Please insert your own API Key and Secret from the Imagga Dashboard after sign-up.
+ 
+```create-and-configure-okhttp
+OkHttpClient okHttpClient = new OkHttpClient.Builder().authenticator(new Authenticator() {
+                                  @Override
+                                  public Request authenticate(Route route, Response response) throws IOException {
+                                    String credential = Credentials.basic("<your-api-key>", "<your-api-secret>");
+                                    return response.request().newBuilder()
+                                                   .header("Authorization", credential)
+                                                   .build();
+                                }
+                            }).build();
+```        
+
+We can now create a `Retrofit` instance and add `GsonConverter` for JSON parsing and the newly configured `okHttpClient`
+```create-retrofit-instance
+Retrofit retrofit = new Retrofit.Builder()
+                                .baseUrl("http://api.imagga.com/v1")
+                                .addConverterFactory(GsonConverterFactory.create())
+                                .client(okHttpClient)
+                                .build();
+```
+## Create an interface and define required endpoint methods
+```imagga-interface
+public interface ImaggaClient {
+    @Multipart
+    @POST("/content")
+    Call<ContentResponse> uploadImage(@Part("image") RequestBody image);
+}
+```
+
+## Upload an image
+
+To upload an image we ask `retrofit` to create an instance of the `ImaggaClient` so that we can upload an image.
+
+```create-imagga-client
+ImaggaClient imaggaApiClient = retrofit.create(ImaggaClient.class);
+```
+Using the `imaggaApiClient` we can now upload an image
+
+```upload-an-image
+File file = new File("/storage/emulated/0/Pictures/MyApp/test.png");
+
+RequestBody requestBody = new MultipartBuilder()
+                                .type(MultipartBuilder.FORM)
+                                .addPart(
+                                  Headers.of("Content-Disposition", "form-data; name=\"image\""),
+                                  RequestBody.create(MEDIA_TYPE_JPG, file))
+                                .build();
+
+Call<ResponseBody> call = imaggaApiClient.uploadImage(requestBody);
+    call.enqueue(new Callback<ResponseBody>() {
+        @Override
+        public void onResponse(Call<ResponseBody> call,
+                               Response<ResponseBody> response) {
+            Log.v("Upload", "success");
+        }
+
+        @Override
+        public void onFailure(Call<ResponseBody> call, Throwable t) {
+            Log.e("Upload error:", t.getMessage());
+        }
+    });
+```
