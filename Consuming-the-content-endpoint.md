@@ -6,7 +6,7 @@ The [content](http://docs.imagga.com/#content) endpoint allows you to upload an 
 
 After a successful image upload, the following example JSON response will be returned. 
 
-```
+```json
 {
     "status": "success",
     "uploaded": [
