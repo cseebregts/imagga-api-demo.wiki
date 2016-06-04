@@ -162,7 +162,8 @@ RequestBody requestBody = new MultipartBuilder()
                                 .type(MultipartBuilder.FORM)
                                 .addPart(
                                   Headers.of("Content-Disposition", 
-                                             "form-data; name=\"image\""),
+                                             "form-data; name=\"image\";filename=\"" 
+                                             + file.getName() + "\""),
                                   RequestBody.create(MEDIA_TYPE_JPG, file))
                                 .build();
 
