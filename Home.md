@@ -1,1 +1,1 @@
-Welcome to the imagga-api-demo wiki!
+Please see the [tutorial](https://github.com/cseebregts/imagga-api-demo/wiki/Consuming-the-Imagga-API-with-Retrofit-on-Android) on consuming the Imagga API with Retrofit on Android
