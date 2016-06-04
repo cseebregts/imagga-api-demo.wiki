@@ -40,38 +40,18 @@ public class Uploaded {
     private String filename;
     private Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
-    /**
-     *
-     * @return
-     * The id
-     */
     public String getId() {
         return id;
     }
 
-    /**
-     *
-     * @param id
-     * The id
-     */
     public void setId(String id) {
         this.id = id;
     }
 
-    /**
-     *
-     * @return
-     * The filename
-     */
     public String getFilename() {
         return filename;
     }
 
-    /**
-     *
-     * @param filename
-     * The filename
-     */
     public void setFilename(String filename) {
         this.filename = filename;
     }
@@ -98,38 +78,18 @@ public class ContentResponse {
     private List<Uploaded> uploaded = new ArrayList<Uploaded>();
     private Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
-    /**
-     *
-     * @return
-     * The status
-     */
     public String getStatus() {
         return status;
     }
 
-    /**
-     *
-     * @param status
-     * The status
-     */
     public void setStatus(String status) {
         this.status = status;
     }
 
-    /**
-     *
-     * @return
-     * The uploaded
-     */
     public List<Uploaded> getUploaded() {
         return uploaded;
     }
 
-    /**
-     *
-     * @param uploaded
-     * The uploaded
-     */
     public void setUploaded(List<Uploaded> uploaded) {
         this.uploaded = uploaded;
     }
@@ -189,26 +149,28 @@ ImaggaClient imaggaApiClient = retrofit.create(ImaggaClient.class);
 Using the `imaggaApiClient` we can now upload an image
 
 ```upload-an-image
-File file = new File("/storage/emulated/0/Pictures/MyApp/test.png");
+File file = new File("/storage/emulated/0/Pictures/MyApp/test.jpg");
 
 RequestBody requestBody = new MultipartBuilder()
                                 .type(MultipartBuilder.FORM)
                                 .addPart(
-                                  Headers.of("Content-Disposition", "form-data; name=\"image\""),
+                                  Headers.of("Content-Disposition", 
+                                             "form-data; name=\"image\""),
                                   RequestBody.create(MEDIA_TYPE_JPG, file))
                                 .build();
 
 Call<ResponseBody> call = imaggaApiClient.uploadImage(requestBody);
-    call.enqueue(new Callback<ResponseBody>() {
-        @Override
-        public void onResponse(Call<ResponseBody> call,
-                               Response<ResponseBody> response) {
-            Log.v("Upload", "success");
-        }
+    
+call.enqueue(new Callback<ResponseBody>() {
+  @Override
+  public void onResponse(Call<ResponseBody> call,
+                         Response<ResponseBody> response) {
+    Log.v("Upload", "success");
+  }
 
-        @Override
-        public void onFailure(Call<ResponseBody> call, Throwable t) {
-            Log.e("Upload error:", t.getMessage());
-        }
-    });
+  @Override
+  public void onFailure(Call<ResponseBody> call, Throwable t) {
+    Log.e("Upload error:", t.getMessage());
+  }
+});
 ```
