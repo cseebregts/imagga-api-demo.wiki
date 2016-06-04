@@ -6,7 +6,7 @@ The [content](http://docs.imagga.com/#content) endpoint allows you to upload an 
 
 After a successful image upload, the following example JSON response will be returned. 
 
-```example-content-response
+```
 {
     "status": "success",
     "uploaded": [
@@ -30,7 +30,7 @@ We will be using [jsonschema2pojo](http://www.jsonschema2pojo.org/) to auto-gene
 
 ### Generated classes
 
-```pojo-uploaded-class
+```java
 import java.util.HashMap;
 import java.util.Map;
 
@@ -66,7 +66,7 @@ public class Uploaded {
 }
 ```
 
-```pojo-content-response-class
+```java
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -110,7 +110,7 @@ Before creating a retrofit instance we need to configure the `OkHttpClient` with
 
 Please insert your own API Key and API Secret from the Imagga Dashboard after sign-up.
  
-```create-and-configure-okhttp
+```java
 OkHttpClient okHttpClient = new OkHttpClient.Builder()
                                .authenticator(new Authenticator() {
                                  @Override
@@ -130,7 +130,7 @@ OkHttpClient okHttpClient = new OkHttpClient.Builder()
 ```        
 
 We can now create a `Retrofit` instance and add `GsonConverter` for JSON parsing and the newly configured `okHttpClient`
-```create-retrofit-instance
+```java
 Retrofit retrofit = new Retrofit.Builder()
                                 .baseUrl("http://api.imagga.com/v1")
                                 .addConverterFactory(GsonConverterFactory.create())
@@ -138,7 +138,7 @@ Retrofit retrofit = new Retrofit.Builder()
                                 .build();
 ```
 ## Create an interface and define required endpoint methods
-```imagga-interface
+```java
 public interface ImaggaClient {
     @Multipart
     @POST("/content")
@@ -150,12 +150,12 @@ public interface ImaggaClient {
 
 To upload an image we ask `retrofit` to create an instance of the `ImaggaClient` so that we can upload an image.
 
-```create-imagga-client
+```java
 ImaggaClient imaggaApiClient = retrofit.create(ImaggaClient.class);
 ```
 Using the `imaggaApiClient` we can now upload an image
 
-```upload-an-image
+```java
 File file = new File("/storage/emulated/0/Pictures/MyApp/test.jpg");
 
 RequestBody requestBody = new MultipartBuilder()
