@@ -111,14 +111,19 @@ Before creating a retrofit instance we need to configure the `OkHttpClient` with
 Please insert your own API Key and Secret from the Imagga Dashboard after sign-up.
  
 ```create-and-configure-okhttp
-OkHttpClient okHttpClient = new OkHttpClient.Builder().authenticator(new Authenticator() {
-                                  @Override
-                                  public Request authenticate(Route route, Response response) throws IOException {
-                                    String credential = Credentials.basic("<your-api-key>", "<your-api-secret>");
-                                    return response.request().newBuilder()
+OkHttpClient okHttpClient = new OkHttpClient.Builder()
+                               .authenticator(new Authenticator() {
+                                 @Override
+                                 public Request authenticate(Route route, 
+                                                             Response response) 
+                                                             throws IOException {
+                                    String credential = Credentials.basic("<your-api-key>", 
+                                                                          "<your-api-secret>");
+                                    return response.request()
+                                                   .newBuilder()
                                                    .header("Authorization", credential)
                                                    .build();
-                                }
+                                 }
                             }).build();
 ```        
 
