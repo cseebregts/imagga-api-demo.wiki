@@ -31,5 +31,5 @@ To use Retrofit we need to create the following:
 * An interface which defines the required Imagga API endpoints.
 * An instance of Retrofit.
 
-The [next post](https://github.com/cseebregts/imagga-api-demo/wiki/Consuming-the-tagging-endpoint) will explain how to consume the [tagging](http://docs.imagga.com/#tagging) endpoint by illustrating these concepts.
+The [next post](https://github.com/cseebregts/imagga-api-demo/wiki/Consuming-the-content-endpoint) will explain how to consume the [content](http://docs.imagga.com/#content) endpoint by illustrating these concepts.
  
