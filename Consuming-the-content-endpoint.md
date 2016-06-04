@@ -108,7 +108,7 @@ public class ContentResponse {
 
 Before creating a retrofit instance we need to configure the `OkHttpClient` with Basic Authentication.
 
-Please insert your own API Key and Secret from the Imagga Dashboard after sign-up.
+Please insert your own API Key and API Secret from the Imagga Dashboard after sign-up.
  
 ```create-and-configure-okhttp
 OkHttpClient okHttpClient = new OkHttpClient.Builder()
